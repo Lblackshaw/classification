@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Classification Assessment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#171c26;
+    --ink-soft:#4a5261;
+    --ink-faint:#8b919e;
+    --bg:#edefec;
+    --surface:#ffffff;
+    --line:#d9dcd6;
+    --cat1:#1e7f6b;
+    --cat1-soft:#e2f0ec;
+    --cat2:#b57414;
+    --cat2-soft:#f6ecdb;
+    --cat3:#a32035;
+    --cat3-soft:#f5e3e6;
+    --radius:10px;
+    --shadow:0 1px 2px rgba(23,28,38,.05), 0 6px 24px rgba(23,28,38,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none !important;animation:none !important}
+  }
+  body{
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    font-size:15px;
+    padding-bottom:120px;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+
+  /* ---------- header ---------- */
+  header{padding:56px 0 36px;border-bottom:1px solid var(--line)}
+  .eyebrow{
+    font-family:'Archivo',sans-serif;
+    font-stretch:110%;
+    font-weight:600;font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--ink-faint);margin-bottom:14px;
+  }
+  h1{
+    font-family:'Archivo',sans-serif;
+    font-stretch:75%;
+    font-weight:700;font-size:clamp(30px,5vw,44px);line-height:1.05;
+    letter-spacing:-.01em;margin-bottom:16px;
+  }
+  .intro{max-width:560px;color:var(--ink-soft);font-size:15px}
+  .intro strong{color:var(--ink)}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px}
+  .legend span{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink-soft);font-weight:500}
+  .dot{width:10px;height:10px;border-radius:3px;flex:none}
+  .dot.c1{background:var(--cat1)} .dot.c2{background:var(--cat2)} .dot.c3{background:var(--cat3)}
+  .star-note{font-size:12.5px;color:var(--ink-soft);margin-top:10px}
+  .star{color:var(--ink);font-size:12px}
+
+  /* ---------- sections ---------- */
+  .section{padding:40px 0 8px}
+  .section-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px}
+  .section-head h2{
+    font-family:'Archivo',sans-serif;font-stretch:80%;
+    font-weight:700;font-size:21px;letter-spacing:-.005em;
+  }
+  .section-head .count{font-size:12px;color:var(--ink-faint);font-variant-numeric:tabular-nums;font-weight:500}
+  .rule{flex:1;height:1px;background:var(--line)}
+
+  /* ---------- question cards ---------- */
+  .q{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px 22px 22px;
+    margin-bottom:14px;
+    box-shadow:var(--shadow);
+    transition:border-color .2s;
+  }
+  .q.answered{border-color:transparent}
+  .q-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:4px}
+  .q-title{font-weight:600;font-size:15.5px;display:flex;align-items:center;gap:8px}
+  .primary-tag{
+    font-family:'Archivo',sans-serif;font-stretch:110%;
+    font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    background:var(--ink);color:#fff;border-radius:4px;padding:3px 7px;flex:none;
+  }
+  .q-sub{font-size:13px;color:var(--ink-soft);margin-bottom:14px}
+  .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  @media(max-width:640px){.opts{grid-template-columns:1fr}}
+  .opt{
+    position:relative;border:1.5px solid var(--line);border-radius:8px;
+    padding:12px 12px 12px 34px;cursor:pointer;background:#fff;
+    font-size:13px;line-height:1.45;color:var(--ink-soft);
+    transition:border-color .15s, background .15s, color .15s;
+    text-align:left;width:100%;font-family:inherit;
+  }
+  .opt:hover{border-color:var(--ink-faint)}
+  .opt:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .opt::before{
+    content:'';position:absolute;left:12px;top:14px;width:13px;height:13px;
+    border:1.5px solid var(--ink-faint);border-radius:50%;background:#fff;
+    transition:border-color .15s, background .15s, box-shadow .15s;
+  }
+  .opt .cat-chip{
+    display:block;font-family:'Archivo',sans-serif;font-stretch:110%;
+    font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    margin-bottom:5px;color:var(--ink-faint);transition:color .15s;
+  }
+  .opt.sel{color:var(--ink)}
+  .opt.sel.v1{border-color:var(--cat1);background:var(--cat1-soft)}
+  .opt.sel.v2{border-color:var(--cat2);background:var(--cat2-soft)}
+  .opt.sel.v3{border-color:var(--cat3);background:var(--cat3-soft)}
+  .opt.sel.v1::before{border-color:var(--cat1);background:var(--cat1);box-shadow:inset 0 0 0 3px var(--cat1-soft)}
+  .opt.sel.v2::before{border-color:var(--cat2);background:var(--cat2);box-shadow:inset 0 0 0 3px var(--cat2-soft)}
+  .opt.sel.v3::before{border-color:var(--cat3);background:var(--cat3);box-shadow:inset 0 0 0 3px var(--cat3-soft)}
+  .opt.sel.v1 .cat-chip{color:var(--cat1)}
+  .opt.sel.v2 .cat-chip{color:var(--cat2)}
+  .opt.sel.v3 .cat-chip{color:var(--cat3)}
+
+  /* ---------- sticky meter ---------- */
+  .meter-bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;
+    background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+    border-top:1px solid var(--line);
+  }
+  .meter-inner{max-width:860px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:18px}
+  .meter-label{font-family:'Archivo',sans-serif;font-stretch:105%;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);flex:none}
+  .meter-track{flex:1;display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line)}
+  .meter-seg{height:100%;width:0%;transition:width .35s cubic-bezier(.4,0,.2,1)}
+  .meter-seg.m1{background:var(--cat1)} .meter-seg.m2{background:var(--cat2)} .meter-seg.m3{background:var(--cat3)}
+  .meter-status{flex:none;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink-soft);min-width:110px;text-align:right}
+  @media(max-width:560px){.meter-status{min-width:0}}
+
+  /* ---------- result ---------- */
+  .result{display:none;margin:44px 0 30px}
+  .result.show{display:block;animation:rise .45s cubic-bezier(.3,.7,.3,1)}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .result-card{
+    border-radius:14px;overflow:hidden;box-shadow:var(--shadow);
+    border:1px solid var(--line);background:var(--surface);
+  }
+  .result-head{padding:30px 28px 26px;color:#fff}
+  .result-head.h1{background:linear-gradient(120deg,#175f51,var(--cat1))}
+  .result-head.h2{background:linear-gradient(120deg,#8f5a0d,var(--cat2))}
+  .result-head.h3{background:linear-gradient(120deg,#7c1626,var(--cat3))}
+  .result-eyebrow{font-family:'Archivo',sans-serif;font-stretch:110%;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.85;margin-bottom:8px}
+  .result-title{font-family:'Archivo',sans-serif;font-stretch:72%;font-weight:700;font-size:clamp(26px,4.5vw,38px);line-height:1.08;letter-spacing:-.01em}
+  .result-desc{margin-top:10px;font-size:14px;opacity:.92;max-width:520px}
+  .result-body{padding:24px 28px 28px}
+  .split-note{
+    display:none;background:var(--cat2-soft);border:1px solid #e4cfa4;border-radius:8px;
+    padding:12px 14px;font-size:13px;color:#6d4a0e;margin-bottom:20px;
+  }
+  .split-note.show{display:block}
+  .drivers{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px;margin-bottom:22px}
+  @media(max-width:640px){.drivers{grid-template-columns:1fr}}
+  .driver{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .driver .name{color:var(--ink-soft)}
+  .driver .name .star{margin-right:4px}
+  .pill{
+    font-family:'Archivo',sans-serif;font-stretch:110%;
+    font-size:10px;font-weight:700;letter-spacing:.08em;
+    border-radius:5px;padding:3px 8px;flex:none;
+  }
+  .pill.p1{background:var(--cat1-soft);color:var(--cat1)}
+  .pill.p2{background:var(--cat2-soft);color:var(--cat2)}
+  .pill.p3{background:var(--cat3-soft);color:var(--cat3)}
+  .caveat{
+    font-size:12.5px;color:var(--ink-soft);border-left:3px solid var(--line);
+    padding:2px 0 2px 14px;
+  }
+  .reset{
+    margin-top:22px;font-family:'Archivo',sans-serif;font-stretch:105%;
+    font-weight:600;font-size:12.5px;letter-spacing:.04em;
+    background:none;border:1.5px solid var(--ink);border-radius:7px;
+    padding:9px 18px;cursor:pointer;color:var(--ink);transition:background .15s,color .15s;
+  }
+  .reset:hover{background:var(--ink);color:#fff}
+  .reset:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Transformation Portfolio Office</div>
+    <h1>Project Classification Assessment</h1>
+    <p class="intro">Answer the eleven questions below to get an <strong>initial category allocation</strong> for your project. Criteria are grouped exactly as in the classification guidance: cost &amp; benefits, delivery team, and complexity.</p>
+    <div class="legend">
+      <span><i class="dot c1"></i>Category 1 · BAU / Small Tactical Change</span>
+      <span><i class="dot c2"></i>Category 2 · Medium OpCo / BU Significant Change</span>
+      <span><i class="dot c3"></i>Category 3 · Enterprise Change Programme</span>
+    </div>
+    <p class="star-note"><span class="star">★</span> Marked questions are <strong>primary classifiers</strong> — they typically drive the classification and are weighted accordingly.</p>
+  </header>
+
+  <div id="form"></div>
+
+  <div class="result" id="result">
+    <div class="result-card">
+      <div class="result-head" id="resultHead">
+        <div class="result-eyebrow">Initial allocation</div>
+        <div class="result-title" id="resultTitle"></div>
+        <p class="result-desc" id="resultDesc"></p>
+      </div>
+      <div class="result-body">
+        <div class="split-note" id="splitNote"></div>
+        <div class="drivers" id="drivers"></div>
+        <p class="caveat">These criteria are a guide to provide an <strong>initial</strong> allocation only — it is not a hard-and-fast rule. The Transformation-led allocation committee will use its judgment to discuss and assess each project individually.</p>
+        <button class="reset" id="resetBtn" type="button">Start again</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="meter-bar" aria-hidden="false">
+  <div class="meter-inner">
+    <span class="meter-label">Leaning</span>
+    <div class="meter-track" role="img" aria-label="Category leaning meter">
+      <div class="meter-seg m1" id="seg1"></div>
+      <div class="meter-seg m2" id="seg2"></div>
+      <div class="meter-seg m3" id="seg3"></div>
+    </div>
+    <span class="meter-status" id="meterStatus">0 of 11 answered</span>
+  </div>
+</div>
+
+<script>
+const CATS = [
+  {n:1, name:"Category 1", sub:"BAU / Small Tactical Change",
+   desc:"A small, tactical change delivered largely side-of-desk within a single OpCo or function, with no expected customer impact even in a worst-case delivery scenario."},
+  {n:2, name:"Category 2", sub:"Medium OpCo / BU Significant Change",
+   desc:"A significant change for an OpCo or business unit — a blend of OpEx and CapEx, a part-time-to-dedicated team, and potential disruption to a specific function, OpCo or customer journey."},
+  {n:3, name:"Category 3", sub:"Enterprise Change Programme",
+   desc:"A major, largely CapEx-funded programme with a dedicated team, significant third-party involvement, and potential enterprise-wide impact on multiple functions or trading performance."}
+];
+
+const SECTIONS = [
+  {title:"Cost & Benefits", qs:[
+    {id:"budget", primary:true, title:"Full outturn budget",
+     sub:"The total expected cost of the project across its full life.",
+     opts:["Under £250k","£250k – £5m","Over £5m"]},
+    {id:"funding", primary:false, title:"Funding type",
+     sub:"How the project is expected to be funded.",
+     opts:["Mainly OpEx","Mixture of OpEx and CapEx","Mainly CapEx funded"]},
+    {id:"benefits", primary:false, title:"Benefits",
+     sub:"The scale of expected benefits.",
+     opts:["Under £500k","£500k – £5m","Over £5m"]}
+  ]},
+  {title:"Delivery Team", qs:[
+    {id:"leadership", primary:true, title:"Project leadership team",
+     sub:"How the leadership team will resource this project.",
+     opts:["Side of desk","Part time","Dedicated"]},
+    {id:"teamsize", primary:false, title:"Typical project team size",
+     sub:"The size of the delivery team, in full-time equivalents.",
+     opts:["1–3 FTE equivalent","3–10 FTE equivalent","10+ FTE equivalent"]},
+    {id:"suppliers", primary:false, title:"External suppliers",
+     sub:"The extent of third-party or SI involvement in delivery.",
+     opts:["None","Largely internal — third parties used for specific work packages","Largely external, with significant use of SIs / third parties"]}
+  ]},
+  {title:"Complexity", qs:[
+    {id:"impact", primary:true, title:"OpCo / functional impact",
+     sub:"How widely the change lands across the organisation.",
+     opts:["Limited to a single OpCo / function","Largely one OpCo, with modest impact elsewhere","Significant OpCo impact / enterprise-wide impact"]},
+    {id:"risk", primary:true, title:"Risk exposure",
+     sub:"The potential for disruption if delivery goes wrong.",
+     opts:["No expected impact to customers, even in a worst-case delivery scenario","Potential disruption to a specific function, OpCo or customer journey","Potential disruption to multiple functions, or enterprise-wide trading performance"]},
+    {id:"duration", primary:false, title:"Duration",
+     sub:"The expected length of the project.",
+     opts:["Under 6 months","6 – 18 months","18 months or more"]},
+    {id:"workstreams", primary:false, title:"Workstreams",
+     sub:"How many workstreams delivery will be organised into.",
+     opts:["1 – 2","3 – 5","6 or more"]},
+    {id:"deps", primary:false, title:"Cross-functional dependencies",
+     sub:"Dependencies on other functions, projects or teams.",
+     opts:["None","Small number of specific dependencies","Multiple and complex dependencies"]}
+  ]}
+];
+
+const ALL_QS = SECTIONS.flatMap(s => s.qs);
+const answers = {};
+const PRIMARY_WEIGHT = 3, SECONDARY_WEIGHT = 1;
+
+// ---------- build form ----------
+const form = document.getElementById('form');
+SECTIONS.forEach(sec => {
+  const secEl = document.createElement('section');
+  secEl.className = 'section';
+  secEl.innerHTML = `<div class="section-head"><h2>${sec.title}</h2><div class="rule"></div><span class="count">${sec.qs.length} question${sec.qs.length>1?'s':''}</span></div>`;
+  sec.qs.forEach(q => {
+    const card = document.createElement('div');
+    card.className = 'q'; card.id = 'q-' + q.id;
+    card.innerHTML = `
+      <div class="q-top">
+        <div class="q-title">${q.title}${q.primary ? '<span class="star" title="Primary classifier">★</span><span class="primary-tag">Primary classifier</span>' : ''}</div>
+      </div>
+      <p class="q-sub">${q.sub}</p>
+      <div class="opts" role="radiogroup" aria-label="${q.title}">
+        ${q.opts.map((o,i)=>`
+          <button type="button" class="opt v${i+1}" data-q="${q.id}" data-v="${i+1}" role="radio" aria-checked="false">
+            <span class="cat-chip">Cat ${i+1}</span>${o}
+          </button>`).join('')}
+      </div>`;
+    secEl.appendChild(card);
+  });
+  form.appendChild(secEl);
+});
+
+form.addEventListener('click', e => {
+  const btn = e.target.closest('.opt');
+  if(!btn) return;
+  const qid = btn.dataset.q, v = +btn.dataset.v;
+  answers[qid] = v;
+  const card = document.getElementById('q-' + qid);
+  card.classList.add('answered');
+  card.querySelectorAll('.opt').forEach(o => {
+    const sel = o === btn;
+    o.classList.toggle('sel', sel);
+    o.setAttribute('aria-checked', sel ? 'true' : 'false');
+  });
+  update();
+});
+
+// ---------- scoring ----------
+function computeResult(){
+  let wSum = 0, wTot = 0;
+  const primaryVals = [], secondaryVals = [];
+  ALL_QS.forEach(q => {
+    const v = answers[q.id];
+    if(!v) return;
+    const w = q.primary ? PRIMARY_WEIGHT : SECONDARY_WEIGHT;
+    wSum += v * w; wTot += w;
+    (q.primary ? primaryVals : secondaryVals).push(v);
+  });
+  const avg = a => a.reduce((x,y)=>x+y,0)/a.length;
+  const overall = Math.min(3, Math.max(1, Math.round(wSum / wTot)));
+  const pAvg = primaryVals.length ? Math.round(avg(primaryVals)) : null;
+  const sAvg = secondaryVals.length ? Math.round(avg(secondaryVals)) : null;
+  return {overall, pAvg, sAvg};
+}
+
+// ---------- ui update ----------
+function update(){
+  const n = Object.keys(answers).length;
+  const counts = [0,0,0];
+  let wCounts = [0,0,0], wTot = 0;
+  ALL_QS.forEach(q => {
+    const v = answers[q.id];
+    if(!v) return;
+    counts[v-1]++;
+    const w = q.primary ? PRIMARY_WEIGHT : SECONDARY_WEIGHT;
+    wCounts[v-1] += w; wTot += w;
+  });
+
+  // meter shows weighted pull toward each category
+  const maxTot = ALL_QS.reduce((t,q)=>t+(q.primary?PRIMARY_WEIGHT:SECONDARY_WEIGHT),0);
+  [1,2,3].forEach(i => {
+    document.getElementById('seg'+i).style.width = (wCounts[i-1]/maxTot*100) + '%';
+  });
+
+  const status = document.getElementById('meterStatus');
+  if(n < ALL_QS.length){
+    status.textContent = `${n} of ${ALL_QS.length} answered`;
+  }
+
+  const resultEl = document.getElementById('result');
+  if(n === ALL_QS.length){
+    const {overall, pAvg, sAvg} = computeResult();
+    const cat = CATS[overall-1];
+    status.textContent = `→ ${cat.name}`;
+
+    const head = document.getElementById('resultHead');
+    head.className = 'result-head h' + overall;
+    document.getElementById('resultTitle').textContent = `${cat.name} — ${cat.sub}`;
+    document.getElementById('resultDesc').textContent = cat.desc;
+
+    // split note when primary and secondary signals disagree
+    const note = document.getElementById('splitNote');
+    if(pAvg && sAvg && pAvg !== sAvg){
+      note.textContent = `Note: your primary classifiers point to Category ${pAvg}, while the supporting criteria lean towards Category ${sAvg}. Primary classifiers typically drive the classification, but this is worth discussing with the allocation committee.`;
+      note.classList.add('show');
+    } else {
+      note.classList.remove('show');
+    }
+
+    // per-criterion breakdown
+    document.getElementById('drivers').innerHTML = ALL_QS.map(q => `
+      <div class="driver">
+        <span class="name">${q.primary ? '<span class="star">★</span>' : ''}${q.title}</span>
+        <span class="pill p${answers[q.id]}">Cat ${answers[q.id]}</span>
+      </div>`).join('');
+
+    const wasHidden = !resultEl.classList.contains('show');
+    resultEl.classList.add('show');
+    if(wasHidden) resultEl.scrollIntoView({behavior:'smooth', block:'start'});
+  } else {
+    resultEl.classList.remove('show');
+  }
+}
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  Object.keys(answers).forEach(k => delete answers[k]);
+  document.querySelectorAll('.opt').forEach(o => {o.classList.remove('sel'); o.setAttribute('aria-checked','false');});
+  document.querySelectorAll('.q').forEach(q => q.classList.remove('answered'));
+  update();
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+</script>
+</body>
+</html>
